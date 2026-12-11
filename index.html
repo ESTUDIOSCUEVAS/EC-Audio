@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131d">
+<meta name="description" content="Herramienta privada de conversión y extracción de audio.">
+<title>EC Audio | Estudios Cuevas</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1018;--card:#171b27;--surface:#202534;--border:#30374a;--text:#f2f4fa;--muted:#a1a9bd;--accent:#9febc5;--danger:#ffc3bc;--warning:#ffdf9e;--radius:18px}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 5%,#222c3b 0%,var(--bg) 48%);color:var(--text);min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}button,input,select,a{-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}a{color:var(--accent);text-decoration:none}main{max-width:1060px;margin:auto;padding:22px 24px 42px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0 24px;border-bottom:1px solid #30374a80}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--accent);color:#102418;font-weight:900;font-size:19px;letter-spacing:-2px}.brand strong{font-size:17px;letter-spacing:-.5px;display:block}.brand small{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:block}.server{font-size:11px;padding:7px 11px;border:1px solid var(--border);border-radius:99px;color:var(--muted);display:flex;align-items:center;gap:7px;white-space:nowrap}.dot{width:7px;height:7px;border-radius:50%;background:var(--warning)}.server.ready .dot{background:var(--accent)}.server.error .dot{background:var(--danger)}.intro{padding:43px 0 27px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:3px;color:var(--accent);font-weight:700;margin:0 0 8px}.intro h1{font-size:clamp(34px,6vw,57px);line-height:1.08;margin:0;letter-spacing:-2.5px;font-weight:750}.intro h1 span{color:var(--accent)}.intro p:last-child{color:var(--muted);margin:12px 0 0;max-width:570px}.wave{height:70px;display:flex;align-items:center;gap:4px;opacity:.6;min-width:118px}.wave i{width:4px;background:var(--accent);border-radius:5px;display:block;height:var(--height)}.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(240px,1fr);gap:18px;align-items:start}.panel{padding:24px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card)}.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}.heading h2{font-size:18px;font-weight:700;margin:0;letter-spacing:-.5px}.heading .step{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--muted)}.tabs{display:flex;background:#10131d;border:1px solid var(--border);padding:5px;border-radius:12px;gap:4px;margin-bottom:20px}.tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 8px;font-weight:650;background:transparent;color:var(--muted);border:none;border-radius:8px;font-size:13px}.tabs button.active{background:var(--surface);color:var(--text);box-shadow:0 2px 7px #0004}.icon{height:18px;width:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}label.fieldlabel,.field-title{font-weight:650;color:#e3e7f0;font-size:12px;display:block;margin-bottom:7px}.hint{font-size:11px;color:var(--muted);margin:6px 0 0}.inputwrap{display:flex;gap:8px;align-items:stretch}.inputwrap input{min-width:0;flex:1}input[type=url],input[type=password],input[type=text],select{width:100%;padding:13px 12px;border:1px solid var(--border);border-radius:10px;background:#0f131d;color:var(--text);font-size:14px}input::placeholder{color:#727d93}input[type=url]:focus,input[type=password]:focus,select:focus{border-color:var(--accent)}.visibility{border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--muted);padding:0 12px}.drop{display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:8px;min-height:125px;border:1px dashed #4b5c67;background:#10151f;border-radius:12px;padding:14px;cursor:pointer}.drop:hover{border-color:var(--accent)}.drop svg{width:25px;height:25px;color:var(--accent)}.drop span{font-weight:650;overflow-wrap:anywhere;max-width:100%}.drop small{color:var(--muted);font-size:11px}.drop:focus-within{outline:2px solid var(--accent);outline-offset:2px}.drop input{max-width:100%;font-size:12px}.section{margin-top:20px}.format-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.format{position:relative;display:block;min-width:0}.format input{position:absolute;opacity:0;width:1px;height:1px}.format div{background:#11151f;border:1px solid var(--border);border-radius:11px;padding:12px;text-align:left;cursor:pointer}.format b{font-size:14px;display:block;letter-spacing:.1px}.format small{font-size:10px;color:var(--muted);display:block;margin-top:3px}.format input:checked+div{background:#1c322e;border-color:var(--accent);color:var(--accent)}.format input:focus-visible+div{outline:2px solid var(--accent);outline-offset:2px}.qualityrow{display:flex;align-items:center;gap:12px}.qualityrow select{width:auto;min-width:110px}.qualityrow .hint{margin:0;flex:1}.confirm{display:flex;align-items:flex-start;gap:10px;padding:12px 0;margin:12px 0 2px;color:var(--muted);font-size:12px}.confirm input{width:17px;height:17px;margin:2px 0 0;flex-shrink:0;accent-color:var(--accent)}.action{width:100%;padding:14px;border-radius:11px;border:0;background:var(--accent);color:#112c20;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px;letter-spacing:.1px}.action:hover:not(:disabled){background:#c6ffe3}.aside{display:flex;flex-direction:column;gap:14px}.aside h2{margin:0 0 13px;font-size:15px}.aside .panel{padding:18px}.detail{display:flex;align-items:flex-start;gap:10px;margin:15px 0}.detail:last-child{margin-bottom:0}.detail>.icon{color:var(--accent);margin-top:3px}.detail b{display:block;font-size:12px}.detail span{font-size:11px;color:var(--muted);display:block;margin-top:2px}.note{font-size:11px;color:var(--muted);margin:0}.badge{font-size:9px;color:var(--accent);letter-spacing:1.2px;font-weight:700;text-transform:uppercase;background:#22352e;padding:5px 8px;border-radius:4px}.result{margin-top:16px;padding:13px;border:1px solid var(--border);border-radius:11px;background:#10151f}.result p{margin:0;color:var(--muted);font-size:12px}.result strong{display:block;font-size:13px;margin-bottom:4px}.result.error strong{color:var(--danger)}.result.success strong{color:var(--accent)}.result a{display:inline-block;margin-top:10px;text-decoration:underline;overflow-wrap:anywhere}.progress{height:4px;overflow:hidden;border-radius:4px;margin-top:12px;background:var(--surface)}.progress i{height:100%;background:var(--accent);display:block;width:35%;animation:move 1.4s infinite ease-in-out}@keyframes move{0%{transform:translateX(-100%)}100%{transform:translateX(400%)}}footer{display:flex;gap:10px;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:.4px;padding:20px 0 0;margin-top:10px} [hidden]{display:none!important}
+@media(max-width:760px){main{padding:16px 16px 28px}.layout{grid-template-columns:1fr}.intro{padding:28px 0 22px}.wave{display:none}.panel{padding:18px}.aside{display:grid;grid-template-columns:1fr 1fr}.intro h1{letter-spacing:-1.7px}.intro p:last-child{font-size:13px}}
+@media(max-width:460px){.aside{grid-template-columns:1fr}.format div{padding:10px 7px}.format small{font-size:9px}.brand small{letter-spacing:1px}.server{font-size:9px;padding:6px 9px}.logo{height:36px;width:36px}.heading .step{display:none}.qualityrow{align-items:flex-start}.qualityrow select{min-width:90px}footer{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.progress i{animation:none;width:50%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><div class="logo" aria-hidden="true">EC.</div><div><strong>EC Audio</strong><small>Estudios Cuevas · Utilities</small></div></div>
+ <div class="server" id="server" role="status"><span class="dot"></span><span id="serverText">Verificando motor</span></div>
+</header>
+<section class="intro">
+ <div><p class="eyebrow">Audio extractor / v1.0</p><h1>Todo suena <span>mejor.</span></h1><p>Extrae y convierte pistas de audio en segundos. Una herramienta privada, sin publicidad y sin pasos innecesarios.</p></div>
+ <div class="wave" aria-hidden="true"><i style="--height:12px"></i><i style="--height:24px"></i><i style="--height:40px"></i><i style="--height:20px"></i><i style="--height:54px"></i><i style="--height:70px"></i><i style="--height:34px"></i><i style="--height:56px"></i><i style="--height:46px"></i><i style="--height:22px"></i><i style="--height:43px"></i><i style="--height:13px"></i></div>
+</section>
+<div class="layout">
+<section class="panel">
+ <div class="heading"><h2>Convertir audio</h2><span class="step">01 / CONFIGURAR</span></div>
+ <div class="tabs" role="group" aria-label="Origen del audio">
+  <button type="button" id="youtubeTab" class="active" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>YouTube</button>
+  <button type="button" id="fileTab" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></svg>Archivo propio</button>
+ </div>
+ <form id="form">
+  <div id="youtubeSource">
+   <label class="fieldlabel" for="url">Enlace del video</label>
+   <input type="url" id="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off" spellcheck="false" required>
+   <p class="hint">Videos individuales y Shorts autorizados · Máximo 60 minutos.</p>
+  </div>
+  <div id="fileSource" hidden>
+   <label class="fieldlabel" for="media">Video o audio en tu dispositivo</label>
+   <label class="drop" for="media"><svg class="icon" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></svg><span id="fileName">Selecciona tu archivo</span><input type="file" id="media" accept="video/*,audio/*,.mkv,.webm,.m4a,.flac"><small>Máximo 100 MB · MP4, WebM, WAV, MP3 y más.</small></label>
+  </div>
+  <div class="section">
+   <span class="field-title" id="formatsLabel">Formato de salida</span>
+   <div class="format-grid" role="radiogroup" aria-labelledby="formatsLabel">
+    <label class="format"><input type="radio" name="format" value="mp3" checked><div><b>MP3</b><small>Compatible</small></div></label>
+    <label class="format"><input type="radio" name="format" value="m4a"><div><b>M4A</b><small>Eficiente</small></div></label>
+    <label class="format"><input type="radio" name="format" value="wav"><div><b>WAV</b><small>Sin pérdida</small></div></label>
+   </div>
+  </div>
+  <div class="section" id="qualityBox">
+   <label class="fieldlabel" for="quality">Calidad de salida</label>
+   <div class="qualityrow"><select id="quality"><option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="256">256 kbps</option><option value="320">320 kbps</option></select><p class="hint" id="qualityHint">Una calidad superior no recupera detalles del original.</p></div>
+  </div>
+  <div class="section">
+   <label class="fieldlabel" for="password">Clave privada de acceso</label>
+   <div class="inputwrap"><input id="password" type="password" placeholder="Introduce tu clave" required autocomplete="current-password"><button class="visibility" type="button" id="reveal" aria-label="Mostrar clave">Mostrar</button></div>
+   <p class="hint">La clave se configura en el servidor; no se almacena en el navegador.</p>
+  </div>
+  <label class="confirm"><input type="checkbox" id="rights" required><span>Confirmo que tengo autorización para descargar y convertir este contenido según los permisos de la plataforma y los titulares de derechos.</span></label>
+  <button class="action" id="submit" type="submit" disabled><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/></svg><span id="submitText">Extraer y descargar</span></button>
+ </form>
+ <div id="result" class="result" role="status" aria-live="polite" hidden><strong id="resultTitle"></strong><p id="resultMessage"></p><div id="progress" class="progress" hidden><i></i></div><a id="downloadAgain" hidden>Guardar archivo</a></div>
+</section>
+<aside class="aside">
+ <div class="panel">
+  <div class="heading"><h2>Detalles del motor</h2><span class="badge">Privado</span></div>
+  <div class="detail"><svg class="icon" viewBox="0 0 24 24"><path d="M3 12h2l2-7 4 14 4-14 2 7h4"/></svg><div><b>Procesamiento de audio</b><span>Extracción y conversión mediante FFmpeg.</span></div></div>
+  <div class="detail"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Acceso controlado</b><span>Protegido por una clave de servidor.</span></div></div>
+  <div class="detail"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6m4-6v6"/></svg><div><b>Archivos temporales</b><span>Se eliminan al finalizar la descarga.</span></div></div>
+ </div>
+ <div class="panel">
+  <h2>Ten en cuenta</h2><p class="note">No se procesan videos privados, transmisiones en directo ni listas completas. Algunos enlaces pueden no estar disponibles. Los archivos de salida tienen un límite de 250 MB. WAV ocupa considerablemente más espacio que MP3.</p>
+ </div>
+</aside>
+</div>
+<footer><span>ESTUDIOS CUEVAS © 2026</span><span>EC AUDIO · HERRAMIENTA INTERNA</span></footer>
+</main>
+<script>
+"use strict";
+const $ = id=>document.getElementById(id);
+let mode="youtube", busy=false, available=false, youtubeAvailable=false, objectURL=null;
+const form=$("form"), submit=$("submit"), result=$("result");
+const controls=[...form.querySelectorAll("input,select,button"),$("youtubeTab"),$("fileTab")];
+const setButton=()=>{submit.disabled=busy||!available||(mode==="youtube"&&!youtubeAvailable)};
+function setSource(next){
+ if(busy)return;mode=next;
+ $("youtubeSource").hidden=next!=="youtube";$("fileSource").hidden=next!=="file";
+ $("url").required=next==="youtube";$("media").required=next==="file";
+ for(const [id,on] of [["youtubeTab",next==="youtube"],["fileTab",next==="file"]]){
+  $(id).classList.toggle("active",on);$(id).setAttribute("aria-pressed",String(on));
+ }
+ $("submitText").textContent=next==="youtube"?"Extraer y descargar":"Convertir y descargar";
+ setButton();
+}
+$("youtubeTab").addEventListener("click",()=>setSource("youtube"));
+$("fileTab").addEventListener("click",()=>setSource("file"));
+$("media").addEventListener("change",()=>{$("fileName").textContent=$("media").files[0]?.name||"Selecciona tu archivo"});
+$("reveal").addEventListener("click",()=>{
+ const field=$("password"),show=field.type==="password";
+ field.type=show?"text":"password";$("reveal").textContent=show?"Ocultar":"Mostrar";$("reveal").setAttribute("aria-label",show?"Ocultar clave":"Mostrar clave");
+});
+function selectedFormat(){return form.querySelector("[name=format]:checked").value}
+function setQuality(){
+ const wav=selectedFormat()==="wav";
+ $("quality").disabled=wav||busy;
+ $("qualityHint").textContent=wav?"PCM sin compresión. El tamaño puede ser grande.":"Una calidad superior no recupera detalles del original.";
+}
+form.querySelectorAll("[name=format]").forEach(el=>el.addEventListener("change",setQuality));
+function showResult(type,title,message){
+ result.hidden=false;result.className="result "+type;
+ $("resultTitle").textContent=title;$("resultMessage").textContent=message;
+ $("progress").hidden=type!=="working";$("downloadAgain").hidden=true;
+}
+function clearDownload(){
+ if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null}
+ $("downloadAgain").removeAttribute("href");
+}
+function lock(locked){
+ busy=locked;controls.forEach(el=>el.disabled=locked);setQuality();setButton();
+}
+async function health(){
+ try{
+  const response=await fetch("/health",{cache:"no-store"});
+  if(!response.ok)throw new Error("backend");
+  const data=await response.json();
+  if(!data.configured||!data.ffmpeg)throw new Error("config");
+  available=true;youtubeAvailable=Boolean(data.youtube);
+  $("server").className="server ready";
+  $("serverText").textContent=youtubeAvailable?"Motor disponible":"Solo archivos";
+  if(!youtubeAvailable)setSource("file");
+ }catch(e){
+  $("server").className="server error";$("serverText").textContent="Motor no conectado";
+  showResult("error","Backend requerido","Esta interfaz necesita su servidor Python. Consulta README.md para iniciar o desplegar el proyecto; GitHub Pages por sí solo no ejecuta el motor.");
+ }finally{setButton()}
+}
+form.addEventListener("submit",async e=>{
+ e.preventDefault();if(busy||!available||!form.reportValidity())return;
+ if(mode==="youtube"&&!youtubeAvailable)return;
+ const format=selectedFormat(),quality=$("quality").value,password=$("password").value;
+ const f=$("media").files[0];
+ if(mode==="file"&&(!f||f.size>100*1024*1024)){showResult("error","Archivo demasiado grande","Selecciona un archivo de hasta 100 MB.");return}
+ clearDownload();lock(true);showResult("working","Procesando audio","Esto puede tardar hasta unos minutos. Mantén esta página abierta.");
+ const headers={"X-App-Key":encodeURIComponent(password),"X-Authorized-Media":"yes"};
+ const controller=new AbortController();let timeout=setTimeout(()=>controller.abort(),235000);
+ try{
+  let endpoint,body;
+  if(mode==="youtube"){
+   endpoint="/api/youtube";headers["Content-Type"]="application/json";body=JSON.stringify({url:$("url").value,format,quality});
+  }else{
+   endpoint="/api/local?format="+encodeURIComponent(format)+"&quality="+encodeURIComponent(quality);
+   headers["Content-Type"]="application/octet-stream";headers["X-Audio-Name"]=encodeURIComponent(f.name);body=f;
+  }
+  const response=await fetch(endpoint,{method:"POST",headers,body,signal:controller.signal,cache:"no-store"});
+  if(!response.ok){let error;try{error=(await response.json()).error}catch{}throw new Error(error||"No se pudo procesar el audio.")}
+  const blob=await response.blob();
+  if(!blob.size)throw new Error("El servidor devolvió un archivo vacío.");
+  let name="audio."+format;
+  const disposition=response.headers.get("Content-Disposition")||"";
+  const match=disposition.match(/filename\*=UTF-8''([^;]+)/i);
+  if(match){try{name=decodeURIComponent(match[1]);}catch{}}
+  objectURL=URL.createObjectURL(blob);
+  showResult("success","Audio listo",name+" · "+(blob.size/1048576).toFixed(1)+" MB");
+  const link=$("downloadAgain");link.href=objectURL;link.download=name;link.hidden=false;link.textContent="Descargar archivo";
+  link.click();
+ }catch(error){
+  showResult("error","No se pudo convertir",error.name==="AbortError"?"Tiempo de espera agotado. Prueba con un video más corto.":error.message||"Revisa tu conexión e inténtalo nuevamente.");
+ }finally{clearTimeout(timeout);lock(false)}
+});
+window.addEventListener("pagehide",clearDownload);
+setQuality();health();
+</script>
+</body>
+</html>
